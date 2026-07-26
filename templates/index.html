@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<!--
+  The theme attribute is set server-side from the persisted preference
+  so the correct palette is applied before the first paint.
+-->
+<body data-theme="{{ theme }}">
+
+  <!-- ================================================================= -->
+  <!-- SPLASH SCREEN                                                     -->
+  <!-- ================================================================= -->
+  <div id="splash" class="splash">
+    <img src="/static/icons/app.png" alt="" class="splash-icon" />
+    <div class="splash-bar-track">
+      <div class="splash-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- HEADER                                                            -->
+  <!-- ================================================================= -->
+  <header class="app-header">
+    <h1 class="app-title">To-Do</h1>
+    <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+      <img id="theme-icon" src="" alt="Theme" />
+    </button>
+  </header>
+
+  <!-- ================================================================= -->
+  <!-- TOOLBAR — search, filter, add                                     -->
+  <!-- ================================================================= -->
+  <div class="toolbar">
+    <div class="search-box">
+      <img src="/static/icons/ui/search.png" alt="" class="search-icon" />
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search tasks..."
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="filter-group">
+      <select id="filter-category" title="Filter by category">
+        <option value="">All categories</option>
+      </select>
+
+      <select id="filter-priority" title="Filter by priority">
+        <option value="">All priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+
+      <select id="filter-status" title="Filter by status">
+        <option value="">All</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+      </select>
+    </div>
+
+    <button id="add-task-btn" class="primary-btn" title="Add task">
+      <img src="/static/icons/ui/add.png" alt="" />
+      <span>Add Task</span>
+    </button>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- TASK LIST                                                         -->
+  <!-- ================================================================= -->
+  <main id="task-list" class="task-list">
+    <!-- Rendered by JS -->
+  </main>
+
+  <!-- Empty state (shown/hidden by JS) -->
+  <div id="empty-state" class="empty-state hidden">
+    <img src="/static/icons/ui/empty.png" alt="" class="empty-illustration" />
+    <h2>No tasks yet</h2>
+    <p>Tap <strong>Add Task</strong> to get started.</p>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MODAL — add / edit task                                           -->
+  <!-- ================================================================= -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Task</h2>
+        <button id="modal-close" class="icon-btn" title="Close">
+          <img src="/static/icons/ui/close.png" alt="Close" />
+        </button>
+      </div>
+
+      <form id="task-form" autocomplete="off">
+        <input type="hidden" id="task-id" value="" />
+
+        <label for="task-title">Title</label>
+        <input
+          type="text"
+          id="task-title"
+          name="title"
+          required
+          placeholder="What needs to be done?"
+        />
+
+        <label for="task-description">Description</label>
+        <textarea
+          id="task-description"
+          name="description"
+          rows="3"
+          placeholder="Optional details..."
+        ></textarea>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="task-due-date">Due date</label>
+            <input type="date" id="task-due-date" name="due_date" />
+          </div>
+          <div class="form-field">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="task-category">Category</label>
+        <input
+          type="text"
+          id="task-category"
+          name="category"
+          placeholder="e.g. Work, Personal, Errands"
+        />
+
+        <div class="form-actions">
+          <button type="button" id="modal-cancel" class="secondary-btn">
+            Cancel
+          </button>
+          <button type="submit" class="primary-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- CONFIRM-DELETE DIALOG                                             -->
+  <!-- ================================================================= -->
+  <div id="confirm-overlay" class="modal-overlay hidden">
+    <div class="modal modal-confirm" role="alertdialog">
+      <p>Delete this task? This cannot be undone.</p>
+      <div class="form-actions">
+        <button id="confirm-cancel" class="secondary-btn">Cancel</button>
+        <button id="confirm-delete" class="danger-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Fade out the splash after 5 seconds, then remove it from the DOM.
+    setTimeout(function () {
+      var splash = document.getElementById("splash");
+      if (splash) {
+        splash.classList.add("splash-out");
+        splash.addEventListener("transitionend", function () {
+          splash.remove();
+        });
+      }
+    }, 5000);
+  </script>
+</body>
+</html>
